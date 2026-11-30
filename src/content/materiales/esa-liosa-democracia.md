@@ -12,7 +12,6 @@ relacionados:
   - el-cajon-vota
   - el-examen-del-29n
 orden: 9
-borrador: true
 ---
 
 Cinco historias, una por cada parte del tema: el rey que decidía hasta el color de los calcetines, la abuela que recorre medio continente para cambiar una bombilla, el dueño del balón que escribe las reglas y pita, la presidenta de mesa que no se inmuta ante un chorizo y el tío que cruza Europa convencido de que el euro vale en todas partes. Se puede leer aquí mismo, página a página, o descargar el PDF para proyectarlo o imprimirlo.
