@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La báscula del mercado · La cajonera</title>
+<meta name="description" content="Masas con una balanza de dos platos: equilibrar con la caja de pesas lo que dice la etiqueta (1 kg 350 g, ¾ kg, 1,25 kg), averiguar cuánto pesa algo con pesas en los dos platos, y desenmascarar una báscula que marca de más.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../motores/base.css">
+</head>
+<body>
+<!--
+  Este juego no tiene código propio: todo lo que cambia está en el bloque de abajo.
+  Para hacer otro con el mismo motor, copia esta carpeta, cambia el texto y los datos, y listo.
+  Instrucciones de cada motor: ../motores/
+-->
+<script type="application/json" id="config">
+{
+  "area": "matematicas",
+  "escena": "brigada",
+  "volver": "../la-brigada-antitrolas/",
+  "motor": "balanza",
+  "titulo": "La báscula del mercado",
+  "subtitulo": "En el mercado hay quejas: etiquetas que no cuadran y una báscula que marca de más. La brigada trae su balanza y su caja de pesas.",
+  "portada": {
+    "arte": "brigada",
+    "rotulo": "MERCADO",
+    "objetivo": "Equilibra la balanza con las pesas justas, descubre cuánto pesa lo que no tiene etiqueta y pilla a la báscula tramposa.",
+    "frase": "Un kilo de verdad pesa mil gramos. Ni uno menos."
+  },
+  "historia": [
+    {
+      "nota": "BRIGADA ANTITROLAS. SI ALGO NO CUADRA, SE MIDE.",
+      "firma": "La jefatura"
+    },
+    {
+      "quien": "goma",
+      "pose": "seguro",
+      "texto": "Esta balanza tiene más años que yo. Y no se equivoca nunca: si los dos platos pesan igual, se queda quieta."
+    },
+    {
+      "quien": "goma",
+      "pose": "pista",
+      "texto": "Tiene freno. Pones las pesas pensando, quitas el freno y miras. Nada de probar a lo loco."
+    }
+  ],
+  "saludo": "Antes de quitar el freno, **haz la cuenta**.",
+  "observa": "Si en los dos platos de una balanza en equilibrio quitas una pesa de 100 g de cada lado, ¿qué pasa? ¿Por qué sirve eso para averiguar lo que pesa algo?",
+  "niveles": [
+    {
+      "modo": "equilibra",
+      "generar": {
+        "dif": 1
+      }
+    },
+    {
+      "modo": "misterio",
+      "generar": {
+        "dif": 1
+      }
+    },
+    {
+      "modo": "equilibra",
+      "generar": {
+        "dif": 2
+      }
+    },
+    {
+      "modo": "equilibra",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "modo": "misterio",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "modo": "trucada",
+      "generar": {
+        "dif": 2
+      }
+    },
+    {
+      "modo": "equilibra",
+      "generar": {
+        "dif": 4
+      }
+    },
+    {
+      "modo": "misterio",
+      "generar": {
+        "dif": 4
+      }
+    },
+    {
+      "modo": "trucada",
+      "generar": {
+        "dif": 4
+      }
+    }
+  ],
+  "personaje": "goma"
+}
+</script>
+<script type="module" src="../motores/arranque.js"></script>
+<noscript><p style="margin:24px">Este juego necesita JavaScript.</p></noscript>
+</body>
+</html>

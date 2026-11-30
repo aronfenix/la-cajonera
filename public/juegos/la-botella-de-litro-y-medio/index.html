@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La botella de litro y medio · La cajonera</title>
+<meta name="description" content="Capacidades con jarras graduadas: llenar hasta ¾ l o 1 400 ml averiguando cuánto vale cada raya, comprobar si una botella trae lo que dice la etiqueta y relacionar litros, centilitros y mililitros.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../motores/base.css">
+</head>
+<body>
+<!--
+  Este juego no tiene código propio: todo lo que cambia está en el bloque de abajo.
+  Para hacer otro con el mismo motor, copia esta carpeta, cambia el texto y los datos, y listo.
+  Instrucciones de cada motor: ../motores/
+-->
+<script type="application/json" id="config">
+{
+  "area": "matematicas",
+  "escena": "brigada",
+  "volver": "../la-brigada-antitrolas/",
+  "motor": "mezcla",
+  "titulo": "La botella de litro y medio",
+  "subtitulo": "Aguas del Cajón vende botellas «de litro y medio». La brigada tiene una jarra graduada y muchas ganas de vaciarlas.",
+  "portada": {
+    "arte": "brigada",
+    "rotulo": "1,5 L",
+    "objetivo": "Llena la jarra justo hasta donde dice el pedido y destapa las etiquetas que mienten.",
+    "frase": "Las rayas sin número también cuentan."
+  },
+  "historia": [
+    {
+      "nota": "BRIGADA ANTITROLAS. SI ALGO NO CUADRA, SE MIDE.",
+      "firma": "La jefatura"
+    },
+    {
+      "quien": "goma",
+      "pose": "seguro",
+      "texto": "Una jarra graduada. Fíjate: no todas las rayas tienen número. Algunas hay que adivinarlas."
+    },
+    {
+      "quien": "goma",
+      "pose": "pista",
+      "texto": "Adivinar no. Contar. Entre dos números, cuántos saltos hay. Y ya sabes cuánto vale cada raya."
+    }
+  ],
+  "saludo": "¿Cuánto vale **cada raya**?",
+  "observa": "Si entre el 0 y el 100 de una jarra hay cuatro rayas, ¿cuánto vale cada una? ¿Y si hubiera nueve?",
+  "niveles": [
+    {
+      "motor": "probeta",
+      "modo": "llena",
+      "generar": {
+        "dif": 1
+      }
+    },
+    {
+      "motor": "probeta",
+      "modo": "inspecciona",
+      "generar": {
+        "dif": 1
+      }
+    },
+    {
+      "motor": "probeta",
+      "modo": "llena",
+      "generar": {
+        "dif": 2
+      }
+    },
+    {
+      "motor": "unidades",
+      "modo": "cambia",
+      "generar": {
+        "mag": "capacidad",
+        "dif": 3
+      }
+    },
+    {
+      "motor": "probeta",
+      "modo": "llena",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "motor": "probeta",
+      "modo": "inspecciona",
+      "generar": {
+        "dif": 4
+      }
+    },
+    {
+      "motor": "unidades",
+      "modo": "intruso",
+      "generar": {
+        "mag": "capacidad",
+        "dif": 3
+      }
+    },
+    {
+      "motor": "probeta",
+      "modo": "llena",
+      "generar": {
+        "dif": 5
+      }
+    },
+    {
+      "motor": "inspeccion",
+      "modo": "inspecciona",
+      "diferencia": true,
+      "generar": {
+        "mag": "capacidad",
+        "dif": 4
+      }
+    }
+  ],
+  "personaje": "goma"
+}
+</script>
+<script type="module" src="../motores/arranque.js"></script>
+<noscript><p style="margin:24px">Este juego necesita JavaScript.</p></noscript>
+</body>
+</html>

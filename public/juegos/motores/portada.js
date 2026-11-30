@@ -81,6 +81,18 @@ const ARTE = {
     <g class="sueltas">${pieza(0, 110, 70, -12)}${pieza(1, 60, 380, 18)}</g>
   </svg>`,
   // corcho con la chincheta clavada, la pieza y su sombra, y el arco que recorrerá
+  // la Brigada Antitrolas: la carpeta del expediente con el anuncio sospechoso grapado, el sello de TROLA y la lupa
+  brigada: (r) => `<svg viewBox="0 0 640 400" class="arte arte-brigada" aria-hidden="true">
+    <defs><filter id="p-sb" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="10" dy="18" stdDeviation="12" flood-color="#05081a" flood-opacity=".55"/></filter></defs>
+    <g filter="url(#p-sb)" stroke="${T}" stroke-width="5" stroke-linejoin="round">
+      <path d="M70 70 h170 l26 -30 h300 v330 h-496z" fill="#e3b866"/>
+      <path d="M70 96 h496 v304 h-496z" fill="#f6dfa9" transform="rotate(-2 318 248)"/>
+    </g>
+    <g transform="rotate(-2 318 248)"><text x="110" y="140" font-family="Rotulo,sans-serif" font-weight="900" font-size="22" fill="${T}" letter-spacing="3">EXPEDIENTE N.º 3</text><path d="M110 152 h220" stroke="${T}" stroke-width="3" stroke-dasharray="8 6"/></g>
+    <g transform="rotate(4 360 250)" filter="url(#p-sb)"><rect x="240" y="170" width="260" height="150" rx="6" fill="#ffc531" stroke="${T}" stroke-width="5"/><text x="370" y="262" text-anchor="middle" font-family="Rotulo,sans-serif" font-weight="900" font-size="${r && r.length > 7 ? 40 : 54}" fill="${T}">${r || '¿?'}</text><path d="M256 166 v22 M484 166 v22" stroke="#8d97a8" stroke-width="6" stroke-linecap="round"/></g>
+    <g class="sello-portada" opacity="0"><g transform="translate(470 120) rotate(-16)"><rect x="-86" y="-30" width="172" height="60" rx="8" fill="none" stroke="#d7263d" stroke-width="7"/><text y="16" text-anchor="middle" font-family="Rotulo,sans-serif" font-weight="900" font-size="40" fill="#d7263d">TROLA</text></g></g>
+    <g transform="translate(150 300) rotate(-28)" stroke="${T}" stroke-width="5"><circle r="52" fill="#bfe6ff" fill-opacity=".6" stroke-width="9"/><path d="M48 18 l70 26" stroke-width="20" stroke-linecap="round"/><path d="M48 18 l70 26" stroke="#2f5bd3" stroke-width="10" stroke-linecap="round"/></g>
+  </svg>`,
   corcho: () => `<svg viewBox="0 0 640 400" class="arte arte-corcho" aria-hidden="true">
     <defs><pattern id="p-corcho" width="160" height="160" patternUnits="userSpaceOnUse"><image href="../motores/tex/corcho.webp" width="160" height="160"/></pattern>
       <filter id="p-sombra4" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="10" dy="18" stdDeviation="12" flood-color="#2a1500" flood-opacity=".5"/></filter></defs>
@@ -175,7 +187,7 @@ const escenaIlustrada = (n) => casetaIlustrada([n, 2], 'arte-escena-img', LIM, `
 export function portada(config, { dibuja, POSES, quien, progreso = 0, record = null, sonar = () => {}, frase: fraseHola = '¿Jugamos?', volver = '../../' }) {
   return new Promise((listo) => {
     const lento = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const tipo = config.portada?.arte || ({ estuche: 'estuche', puzle: 'puzle', corcho: 'corcho', patio: 'patio', almacen: 'almacen', merienda: 'merienda', feria: 'caseta' }[config.escena] ?? 'cajon');
+    const tipo = config.portada?.arte || ({ estuche: 'estuche', puzle: 'puzle', corcho: 'corcho', patio: 'patio', almacen: 'almacen', merienda: 'merienda', feria: 'caseta', brigada: 'brigada' }[config.escena] ?? 'cajon');
     const capa = h('div', 'portada-capa');
     capa.setAttribute('role', 'dialog'); capa.setAttribute('aria-modal', 'true'); capa.setAttribute('aria-label', config.titulo);
     // título letra a letra (las palabras no se parten)
@@ -239,7 +251,11 @@ export function portada(config, { dibuja, POSES, quien, progreso = 0, record = n
       if (lento) { capa.remove(); return listo(); }
       jugar.style.pointerEvents = 'none';
       const tl = gsap.timeline({ onComplete: () => { capa.remove(); listo(); } });
-      if (tipo === 'estuche') {
+      if (tipo === 'brigada') {
+        // el sello de TROLA cae sobre el expediente
+        tl.fromTo(arte.querySelector('.sello-portada'), { opacity: 0, scale: 2.4, svgOrigin: '470 120' }, { opacity: 1, scale: 1, duration: 0.28, ease: 'power3.in', onComplete: () => sonar('selloMal') })
+          .to(arte, { y: 8, duration: 0.08, yoyo: true, repeat: 1 }).to({}, { duration: 0.35 });
+      } else if (tipo === 'estuche') {
         // la cremallera corre, las figuras saltan fuera y el estuche se acerca
         const tir = arte.querySelector('.tirador-portada');
         tl.add(() => sonar('cremallera'))

@@ -108,6 +108,19 @@
 <pre><code>{ "modo": "minuto", "segundos": 60, "repetir": 3 }</code></pre>
 <p>En pizarra no hay reloj ni memoria: sale la ficha, la clase la dice en voz alta y se destapa.</p>
 </section>
+<section class="motor">
+<h2>Brigada Antitrolas: inspeccion, unidades, balanza, probeta, superficie, datos y azar</h2>
+<p>Siete motores para medida, área y perímetro, estadística y probabilidad. Comparten las piezas de <code>expediente.js</code> (campos con coma, sellos VERDAD / TROLA, unidades e iconos) y la hoja <code>brigada.css</code> (prefijo <code>bg-</code>). Escena: <code>"escena": "brigada"</code>; portada: <code>"portada": { "arte": "brigada", "rotulo": "1 METRO" }</code>. Todos tienen <code>generar.dif</code> de 1 a 5.</p>
+<p><strong>inspeccion</strong>: un anuncio promete una medida; con las pruebas (piezas, vagones, vasos…) se calcula el total y se sella. <code>"diferencia": true</code> pide además cuánto falta o sobra. <code>generar.mag</code>: <code>longitud</code>, <code>masa</code>, <code>capacidad</code> (o una lista); <code>generar.casos</code> para elegir casos concretos.</p>
+<pre><code>{ "modo": "inspecciona", "diferencia": true, "generar": { "mag": "masa", "dif": 3 } }</code></pre>
+<p><strong>unidades</strong>: <code>arregla</code> (titular con la unidad equivocada, con referencias), <code>cambia</code> (predecir si el número crece y escribirlo en la otra unidad), <code>intruso</code> (¼ kg, 250 g, 0,25 kg… y una que no) y <code>ordena</code> (unidades mezcladas).</p>
+<p><strong>balanza</strong>: <code>equilibra</code> (poner pesas con freno), <code>misterio</code> (pesas en uno o en los dos platos) y <code>trucada</code> (báscula que marca de más: fija o por kilo).</p>
+<p><strong>probeta</strong>: <code>llena</code> (arrastrar el agua hasta la cantidad; rayas sin número), <code>inspecciona</code> (leer la jarra y sellar la etiqueta), <code>jarras</code> (servir con medidas de 1 l, ½ l, ¼ l… en los menos viajes) y <code>trasvasa</code> (dos garrafas sin rayas).</p>
+<p><strong>superficie</strong>: <code>piso</code> (plano de habitaciones y sello), <code>construye</code> (arrastrar un rectángulo de N baldosas; con <code>"todos": true</code>, encontrar todos), <code>perimetro</code> (<code>generar.tipo</code>: <code>poli</code> o <code>poligono</code>), <code>mitades</code> (áreas con medios cuadraditos) y <code>pinta</code> (<code>generar.tipo</code>: <code>masPerimetro</code>, <code>menosPerimetro</code>, <code>mismoP</code>, <code>exacto</code>).</p>
+<p><strong>datos</strong>: <code>trituradora</code> (persistencia multiplicativa), <code>barras</code> (escala 1, 2, 5 o 10 según <code>dif</code>), <code>sectores</code>, <code>resumen</code> (<code>generar.que</code>: <code>media</code>, <code>mediana</code>, <code>moda</code>, <code>rango</code>; la media con <code>dif</code> 1-2 se hace nivelando torres), <code>histograma</code>, <code>muestra</code> (sesgos al elegir a quién preguntar) y <code>grafico</code> (eje que no empieza en 0).</p>
+<p><strong>azar</strong>: <code>apuesta</code> (qué caja es mejor y 300 sobres para verlo), <code>probabilidad</code> (fracción; con <code>dif</code> 3, en la regla del 0 al 1; con 4-5, en decimal y %), <code>fabrica</code> (llenar una bolsa con condiciones), <code>grandes</code> (predecir y girar 10, 100 y 1 000 veces) y <code>trucada</code> (abrir sobres y decidir si el quiosco miente).</p>
+<p>Los juegos se escriben con <code>herramientas/brigada.py</code>.</p>
+</section>
 </div>
 </body>
 </html>

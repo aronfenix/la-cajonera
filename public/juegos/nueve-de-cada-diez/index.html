@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nueve de cada diez · La cajonera</title>
+<meta name="description" content="Estadística crítica: media (nivelando torres), mediana, moda y rango de estimaciones de medidas, histogramas por intervalos, elegir a quién preguntar para que una encuesta no salga sesgada y gráficos con el eje cortado.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../motores/base.css">
+</head>
+<body>
+<!--
+  Este juego no tiene código propio: todo lo que cambia está en el bloque de abajo.
+  Para hacer otro con el mismo motor, copia esta carpeta, cambia el texto y los datos, y listo.
+  Instrucciones de cada motor: ../motores/
+-->
+<script type="application/json" id="config">
+{
+  "area": "matematicas",
+  "escena": "brigada",
+  "volver": "../la-brigada-antitrolas/",
+  "motor": "datos",
+  "titulo": "Nueve de cada diez",
+  "subtitulo": "«Nueve de cada diez alumnos prefieren…». ¿Qué diez? ¿Preguntados dónde? La brigada revisa encuestas y gráficos.",
+  "portada": {
+    "arte": "brigada",
+    "rotulo": "9 / 10",
+    "objetivo": "Resume los datos con media, mediana, moda y rango, y descubre qué encuestas y qué gráficos hacen trampa.",
+    "frase": "Los números no mienten. Los que los dibujan, a veces."
+  },
+  "historia": [
+    {
+      "nota": "BRIGADA ANTITROLAS. SI ALGO NO CUADRA, SE MIDE.",
+      "firma": "La jefatura"
+    },
+    {
+      "quien": "boli",
+      "pose": "piensa",
+      "texto": "«Nueve de cada diez alumnos prefieren el baloncesto». Preguntaron a la salida del entrenamiento de baloncesto."
+    },
+    {
+      "quien": "goma",
+      "pose": "seguro",
+      "texto": "Los datos pueden ser ciertos y la conclusión, una trola. Depende de a quién preguntes y de cómo lo dibujes."
+    }
+  ],
+  "saludo": "Media, mediana, moda… y **mucho ojo**.",
+  "observa": "Si en una clase la media de hermanos es 1,5, ¿hay alguien con un hermano y medio? ¿Qué significa entonces?",
+  "niveles": [
+    {
+      "modo": "resumen",
+      "generar": {
+        "dif": 1,
+        "que": "media"
+      }
+    },
+    {
+      "modo": "resumen",
+      "generar": {
+        "dif": 2,
+        "que": "rango"
+      }
+    },
+    {
+      "modo": "muestra",
+      "generar": {
+        "dif": 1
+      }
+    },
+    {
+      "modo": "resumen",
+      "generar": {
+        "dif": 3,
+        "que": "mediana"
+      }
+    },
+    {
+      "modo": "grafico",
+      "generar": {
+        "dif": 2
+      }
+    },
+    {
+      "modo": "resumen",
+      "generar": {
+        "dif": 3,
+        "que": "moda"
+      }
+    },
+    {
+      "modo": "histograma",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "modo": "resumen",
+      "generar": {
+        "dif": 4,
+        "que": "media"
+      }
+    },
+    {
+      "modo": "muestra",
+      "generar": {
+        "dif": 4
+      }
+    },
+    {
+      "modo": "resumen",
+      "generar": {
+        "dif": 5,
+        "que": "mediana"
+      }
+    }
+  ],
+  "personaje": "boli"
+}
+</script>
+<script type="module" src="../motores/arranque.js"></script>
+<noscript><p style="margin:24px">Este juego necesita JavaScript.</p></noscript>
+</body>
+</html>

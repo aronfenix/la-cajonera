@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los sobres de cromos · La cajonera</title>
+<meta name="description" content="Probabilidad: comparar dónde es más fácil que salga un cromo brillante, calcular probabilidades con la regla de Laplace como fracción, en la regla del 0 al 1, en decimal y en porcentaje, construir bolsas que cumplan una probabilidad y comprobar con muchos sobres si un quiosco dice la verdad.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../motores/base.css">
+</head>
+<body>
+<!--
+  Este juego no tiene código propio: todo lo que cambia está en el bloque de abajo.
+  Para hacer otro con el mismo motor, copia esta carpeta, cambia el texto y los datos, y listo.
+  Instrucciones de cada motor: ../motores/
+-->
+<script type="application/json" id="config">
+{
+  "area": "matematicas",
+  "escena": "brigada",
+  "volver": "../la-brigada-antitrolas/",
+  "motor": "azar",
+  "titulo": "Los sobres de cromos",
+  "subtitulo": "El Kiosko Lolo jura que uno de cada cuatro sobres trae cromo brillante. Medio colegio sospecha. La brigada compra sobres.",
+  "portada": {
+    "arte": "brigada",
+    "rotulo": "CROMOS",
+    "objetivo": "Calcula qué es más probable, fabrica bolsas a medida y abre los sobres que hagan falta para pillar al quiosco.",
+    "frase": "La suerte no se adivina. Se calcula."
+  },
+  "historia": [
+    {
+      "nota": "BRIGADA ANTITROLAS. SI ALGO NO CUADRA, SE MIDE.",
+      "firma": "La jefatura"
+    },
+    {
+      "quien": "fosforito",
+      "pose": "celebra",
+      "texto": "¡He abierto dos sobres y los dos traían brillante! ¡El quiosco dice la verdad!"
+    },
+    {
+      "quien": "goma",
+      "pose": "seguro",
+      "texto": "Dos sobres son muy pocos. La suerte engaña cuando se mira poco rato."
+    },
+    {
+      "quien": "boli",
+      "pose": "seguro",
+      "texto": "Casos que valen entre casos posibles. Y luego, muchos sobres. Así se pilla a un tramposo."
+    }
+  ],
+  "saludo": "Probabilidad = **casos que valen / casos posibles**.",
+  "observa": "Si lanzas una moneda 10 veces y salen 7 caras, ¿está trucada? ¿Y si la lanzas 1 000 veces y salen 700?",
+  "niveles": [
+    {
+      "modo": "apuesta",
+      "generar": {
+        "dif": 1
+      }
+    },
+    {
+      "modo": "probabilidad",
+      "generar": {
+        "dif": 1
+      }
+    },
+    {
+      "modo": "apuesta",
+      "generar": {
+        "dif": 2
+      }
+    },
+    {
+      "modo": "probabilidad",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "modo": "fabrica",
+      "generar": {
+        "dif": 2
+      }
+    },
+    {
+      "modo": "grandes",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "modo": "probabilidad",
+      "generar": {
+        "dif": 4
+      }
+    },
+    {
+      "modo": "trucada",
+      "generar": {
+        "dif": 4
+      }
+    },
+    {
+      "modo": "fabrica",
+      "generar": {
+        "dif": 4
+      }
+    },
+    {
+      "modo": "apuesta",
+      "generar": {
+        "dif": 5
+      }
+    }
+  ],
+  "personaje": "goma"
+}
+</script>
+<script type="module" src="../motores/arranque.js"></script>
+<noscript><p style="margin:24px">Este juego necesita JavaScript.</p></noscript>
+</body>
+</html>

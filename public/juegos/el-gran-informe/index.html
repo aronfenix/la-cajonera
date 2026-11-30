@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El gran informe · La cajonera</title>
+<meta name="description" content="El final de la Brigada Antitrolas: un caso de cada expediente (longitudes, masas, capacidades, áreas y perímetros, datos y azar) para escribir el informe de fin de trimestre.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../motores/base.css">
+</head>
+<body>
+<!--
+  Este juego no tiene código propio: todo lo que cambia está en el bloque de abajo.
+  Para hacer otro con el mismo motor, copia esta carpeta, cambia el texto y los datos, y listo.
+  Instrucciones de cada motor: ../motores/
+-->
+<script type="application/json" id="config">
+{
+  "area": "matematicas",
+  "escena": "brigada",
+  "volver": "../la-brigada-antitrolas/",
+  "motor": "mezcla",
+  "titulo": "El gran informe",
+  "subtitulo": "Fin de trimestre. La jefatura quiere un informe con un caso de cada expediente. Sin trolas.",
+  "portada": {
+    "arte": "brigada",
+    "rotulo": "INFORME",
+    "objetivo": "Un caso de cada expediente. Calcula, compara y sella.",
+    "frase": "Diez casos. Diez sellos. Cero trolas."
+  },
+  "historia": [
+    {
+      "nota": "QUIERO EL INFORME EL VIERNES. CON PRUEBAS.",
+      "firma": "La jefatura"
+    },
+    {
+      "quien": "boli",
+      "pose": "seguro",
+      "texto": "El informe final. Un caso de cada expediente, y nada de corregir con tipex."
+    },
+    {
+      "quien": "goma",
+      "pose": "animo",
+      "texto": "Lo que no te salga, lo piensas otra vez. Para eso estoy."
+    }
+  ],
+  "saludo": "Un caso de cada. **Con calma.**",
+  "observa": "De todo lo que ha investigado la brigada, ¿qué trola te ha parecido más difícil de pillar? ¿Por qué?",
+  "rondas": [
+    {
+      "motor": "inspeccion",
+      "modo": "inspecciona",
+      "generar": {
+        "mag": "longitud",
+        "dif": 3
+      }
+    },
+    {
+      "motor": "unidades",
+      "modo": "cambia",
+      "generar": {
+        "mag": [
+          "longitud",
+          "masa",
+          "capacidad"
+        ],
+        "dif": 3
+      }
+    },
+    {
+      "motor": "balanza",
+      "modo": "misterio",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "motor": "probeta",
+      "modo": "llena",
+      "generar": {
+        "dif": 4
+      }
+    },
+    {
+      "motor": "inspeccion",
+      "modo": "inspecciona",
+      "generar": {
+        "mag": "capacidad",
+        "dif": 3
+      }
+    },
+    {
+      "motor": "superficie",
+      "modo": "piso",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "motor": "superficie",
+      "modo": "perimetro",
+      "generar": {
+        "dif": 4
+      }
+    },
+    {
+      "motor": "datos",
+      "modo": "resumen",
+      "generar": {
+        "dif": 4,
+        "que": "mediana"
+      }
+    },
+    {
+      "motor": "datos",
+      "modo": "grafico",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "motor": "azar",
+      "modo": "probabilidad",
+      "generar": {
+        "dif": 4
+      }
+    }
+  ],
+  "personaje": "boli"
+}
+</script>
+<script type="module" src="../motores/arranque.js"></script>
+<noscript><p style="margin:24px">Este juego necesita JavaScript.</p></noscript>
+</body>
+</html>

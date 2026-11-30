@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vallas y baldosas · La cajonera</title>
+<meta name="description" content="Perímetros y su relación con el área: calcular cuánta valla rodea huertos de cuadraditos y polígonos con lados iguales marcados, encontrar todos los rectángulos de un área y pintar figuras con la misma área y distinto perímetro.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../motores/base.css">
+</head>
+<body>
+<!--
+  Este juego no tiene código propio: todo lo que cambia está en el bloque de abajo.
+  Para hacer otro con el mismo motor, copia esta carpeta, cambia el texto y los datos, y listo.
+  Instrucciones de cada motor: ../motores/
+-->
+<script type="application/json" id="config">
+{
+  "area": "matematicas",
+  "escena": "brigada",
+  "volver": "../la-brigada-antitrolas/",
+  "motor": "superficie",
+  "titulo": "Vallas y baldosas",
+  "subtitulo": "Denuncia en el huerto del cole: dos parcelas con las mismas baldosas necesitan distinta valla. ¿Truco o verdad?",
+  "portada": {
+    "arte": "brigada",
+    "rotulo": "VALLA",
+    "objetivo": "Calcula la valla de cada parcela y descubre si más baldosas significa siempre más valla.",
+    "frase": "La valla va por fuera. Las baldosas, por dentro."
+  },
+  "historia": [
+    {
+      "nota": "BRIGADA ANTITROLAS. SI ALGO NO CUADRA, SE MIDE.",
+      "firma": "La jefatura"
+    },
+    {
+      "quien": "fosforito",
+      "pose": "asombro",
+      "texto": "¡Dos huertos con 12 baldosas cada uno! ¡Y uno necesita el doble de valla! ¡Trampa!"
+    },
+    {
+      "quien": "goma",
+      "pose": "seguro",
+      "texto": "O no. Las baldosas son el área: lo de dentro. La valla es el perímetro: el borde. No tienen por qué ir juntos."
+    }
+  ],
+  "saludo": "**Área**: lo de dentro. **Perímetro**: el borde.",
+  "observa": "¿Puede una figura tener más área que otra y menos perímetro? Dibuja un ejemplo.",
+  "niveles": [
+    {
+      "modo": "perimetro",
+      "generar": {
+        "dif": 1,
+        "tipo": "poli"
+      }
+    },
+    {
+      "modo": "perimetro",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "modo": "construye",
+      "todos": true,
+      "generar": {
+        "dif": 2
+      }
+    },
+    {
+      "modo": "perimetro",
+      "generar": {
+        "dif": 2,
+        "tipo": "poli"
+      }
+    },
+    {
+      "modo": "pinta",
+      "generar": {
+        "dif": 2
+      }
+    },
+    {
+      "modo": "perimetro",
+      "generar": {
+        "dif": 4
+      }
+    },
+    {
+      "modo": "pinta",
+      "generar": {
+        "dif": 4,
+        "tipo": "mismoP"
+      }
+    },
+    {
+      "modo": "construye",
+      "todos": true,
+      "generar": {
+        "dif": 4
+      }
+    },
+    {
+      "modo": "pinta",
+      "generar": {
+        "dif": 5,
+        "tipo": "exacto"
+      }
+    }
+  ],
+  "personaje": "goma"
+}
+</script>
+<script type="module" src="../motores/arranque.js"></script>
+<noscript><p style="margin:24px">Este juego necesita JavaScript.</p></noscript>
+</body>
+</html>

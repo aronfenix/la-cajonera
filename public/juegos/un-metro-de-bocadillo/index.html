@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un metro de bocadillo · La cajonera</title>
+<meta name="description" content="Comprobar anuncios de longitudes: sumar y multiplicar medidas (panes, vagones, hormigas, vueltas a la pista, trozos de bufanda) y comparar con lo que promete el anuncio, pasando de mm a cm, de cm a m y de m a km.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../motores/base.css">
+</head>
+<body>
+<!--
+  Este juego no tiene código propio: todo lo que cambia está en el bloque de abajo.
+  Para hacer otro con el mismo motor, copia esta carpeta, cambia el texto y los datos, y listo.
+  Instrucciones de cada motor: ../motores/
+-->
+<script type="application/json" id="config">
+{
+  "area": "matematicas",
+  "escena": "brigada",
+  "volver": "../la-brigada-antitrolas/",
+  "motor": "inspeccion",
+  "titulo": "Un metro de bocadillo",
+  "subtitulo": "Los anuncios del barrio prometen medidas espectaculares. La brigada tiene las pruebas: piezas, vagones, hormigas, vueltas.",
+  "portada": {
+    "arte": "brigada",
+    "rotulo": "1 METRO",
+    "objetivo": "Calcula cuánto mide de verdad, compáralo con el anuncio y sella: VERDAD o TROLA.",
+    "frase": "Un metro son cien centímetros. Aquí y en Bocatas Lola."
+  },
+  "historia": [
+    {
+      "nota": "BRIGADA ANTITROLAS. SI ALGO NO CUADRA, SE MIDE.",
+      "firma": "La jefatura"
+    },
+    {
+      "quien": "boli",
+      "pose": "seguro",
+      "texto": "Nueva denuncia. Bocatas Lola dice que su bocadillo mide un metro. Yo lo he visto de cerca."
+    },
+    {
+      "quien": "boli",
+      "pose": "pista",
+      "texto": "Tenemos las pruebas: cuántos panes lleva y cuánto mide cada uno. El resto es cuenta y sello."
+    }
+  ],
+  "saludo": "Primero **el total**, luego **el sello**.",
+  "observa": "Una hormiga mide 4 mm. ¿Puede una fila de 5 hormigas medir 200 cm? ¿Cómo lo sabes sin hacer la cuenta?",
+  "niveles": [
+    {
+      "modo": "inspecciona",
+      "generar": {
+        "mag": "longitud",
+        "dif": 1
+      }
+    },
+    {
+      "modo": "inspecciona",
+      "diferencia": true,
+      "generar": {
+        "mag": "longitud",
+        "dif": 1
+      }
+    },
+    {
+      "modo": "inspecciona",
+      "generar": {
+        "mag": "longitud",
+        "dif": 2
+      }
+    },
+    {
+      "modo": "inspecciona",
+      "diferencia": true,
+      "generar": {
+        "mag": "longitud",
+        "dif": 3
+      }
+    },
+    {
+      "modo": "inspecciona",
+      "generar": {
+        "mag": "longitud",
+        "dif": 3
+      }
+    },
+    {
+      "modo": "inspecciona",
+      "diferencia": true,
+      "generar": {
+        "mag": "longitud",
+        "dif": 4
+      }
+    },
+    {
+      "modo": "inspecciona",
+      "diferencia": true,
+      "generar": {
+        "mag": "longitud",
+        "dif": 5
+      }
+    }
+  ],
+  "personaje": "boli"
+}
+</script>
+<script type="module" src="../motores/arranque.js"></script>
+<noscript><p style="margin:24px">Este juego necesita JavaScript.</p></noscript>
+</body>
+</html>

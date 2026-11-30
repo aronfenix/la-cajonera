@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El piso de 90 m² · La cajonera</title>
+<meta name="description" content="Áreas: calcular la superficie de pisos de anuncio sumando habitaciones rectangulares (largo × ancho), construir rectángulos de un área dada en la cuadrícula y medir figuras con medios cuadraditos (romboides, trapecios, triángulos) en u², m² y cm².">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../motores/base.css">
+</head>
+<body>
+<!--
+  Este juego no tiene código propio: todo lo que cambia está en el bloque de abajo.
+  Para hacer otro con el mismo motor, copia esta carpeta, cambia el texto y los datos, y listo.
+  Instrucciones de cada motor: ../motores/
+-->
+<script type="application/json" id="config">
+{
+  "area": "matematicas",
+  "escena": "brigada",
+  "volver": "../la-brigada-antitrolas/",
+  "motor": "superficie",
+  "titulo": "El piso de 90 m²",
+  "subtitulo": "La Inmobiliaria Cercanías anuncia pisos enormes. Los planos dicen otra cosa.",
+  "portada": {
+    "arte": "brigada",
+    "rotulo": "90 m²",
+    "objetivo": "Calcula el área de verdad de cada piso y sella el anuncio. Y aprende a medir figuras que no son rectángulos.",
+    "frase": "Metro cuadrado: un cuadrado de un metro de lado. No otra cosa."
+  },
+  "historia": [
+    {
+      "nota": "BRIGADA ANTITROLAS. SI ALGO NO CUADRA, SE MIDE.",
+      "firma": "La jefatura"
+    },
+    {
+      "quien": "boli",
+      "pose": "piensa",
+      "texto": "«Piso de 90 metros cuadrados, luminoso». Luminoso será. Noventa, ya lo veremos."
+    },
+    {
+      "quien": "goma",
+      "pose": "seguro",
+      "texto": "Cada cuadradito del plano es un metro cuadrado. Un rectángulo de 5 por 4 son 4 filas de 5."
+    },
+    {
+      "quien": "boli",
+      "pose": "seguro",
+      "texto": "Largo por ancho. Habitación por habitación. Y luego, a sumar."
+    }
+  ],
+  "saludo": "El área de un rectángulo: **largo × ancho**.",
+  "observa": "¿Por qué el área de un rectángulo se calcula multiplicando? ¿Y por qué un triángulo es la mitad de su rectángulo?",
+  "niveles": [
+    {
+      "modo": "construye",
+      "generar": {
+        "dif": 1
+      }
+    },
+    {
+      "modo": "piso",
+      "generar": {
+        "dif": 1
+      }
+    },
+    {
+      "modo": "piso",
+      "generar": {
+        "dif": 2
+      }
+    },
+    {
+      "modo": "mitades",
+      "generar": {
+        "dif": 2
+      }
+    },
+    {
+      "modo": "construye",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "modo": "piso",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "modo": "mitades",
+      "generar": {
+        "dif": 4
+      }
+    },
+    {
+      "modo": "piso",
+      "generar": {
+        "dif": 4
+      }
+    },
+    {
+      "modo": "piso",
+      "generar": {
+        "dif": 5
+      }
+    }
+  ],
+  "personaje": "boli"
+}
+</script>
+<script type="module" src="../motores/arranque.js"></script>
+<noscript><p style="margin:24px">Este juego necesita JavaScript.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medio kilo de chuches · La cajonera</title>
+<meta name="description" content="Masas en anuncios: sumar y multiplicar gramos, kilos, miligramos y toneladas para comprobar bolsas, mochilas, camiones y tartas, y relacionar ½ kg, ¼ kg, 0,25 kg y 250 g.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../motores/base.css">
+</head>
+<body>
+<!--
+  Este juego no tiene código propio: todo lo que cambia está en el bloque de abajo.
+  Para hacer otro con el mismo motor, copia esta carpeta, cambia el texto y los datos, y listo.
+  Instrucciones de cada motor: ../motores/
+-->
+<script type="application/json" id="config">
+{
+  "area": "matematicas",
+  "escena": "brigada",
+  "volver": "../la-brigada-antitrolas/",
+  "motor": "mezcla",
+  "titulo": "Medio kilo de chuches",
+  "subtitulo": "Bolsas que no llegan al medio kilo, mochilas que «casi no pesan» y un camión que dice que el puente aguanta. Toca pesar.",
+  "portada": {
+    "arte": "brigada",
+    "rotulo": "½ KG",
+    "objetivo": "Calcula lo que pesa de verdad, compáralo con lo que promete el anuncio y sella.",
+    "frase": "Medio kilo son quinientos gramos. No cuatrocientos ochenta."
+  },
+  "historia": [
+    {
+      "nota": "BRIGADA ANTITROLAS. SI ALGO NO CUADRA, SE MIDE.",
+      "firma": "La jefatura"
+    },
+    {
+      "quien": "fosforito",
+      "pose": "asombro",
+      "texto": "¡Bolsa de medio kilo de chuches! Las he contado: cuarenta y ocho. ¿Es mucho? ¿Es poco?"
+    },
+    {
+      "quien": "boli",
+      "pose": "seguro",
+      "texto": "Depende de lo que pese cada una. Contar no basta. Hay que multiplicar."
+    }
+  ],
+  "saludo": "**½ kg = 500 g** y **¼ kg = 250 g**.",
+  "observa": "¿Qué pesa más, ¼ kg de plumas o 250 g de clavos? ¿Y 0,5 kg de chuches o medio kilo de chuches?",
+  "niveles": [
+    {
+      "motor": "inspeccion",
+      "modo": "inspecciona",
+      "generar": {
+        "mag": "masa",
+        "dif": 1
+      }
+    },
+    {
+      "motor": "unidades",
+      "modo": "cambia",
+      "generar": {
+        "mag": "masa",
+        "dif": 1
+      }
+    },
+    {
+      "motor": "inspeccion",
+      "modo": "inspecciona",
+      "diferencia": true,
+      "generar": {
+        "mag": "masa",
+        "dif": 2
+      }
+    },
+    {
+      "motor": "unidades",
+      "modo": "intruso",
+      "generar": {
+        "mag": "masa",
+        "dif": 2
+      }
+    },
+    {
+      "motor": "inspeccion",
+      "modo": "inspecciona",
+      "generar": {
+        "mag": "masa",
+        "dif": 3
+      }
+    },
+    {
+      "motor": "unidades",
+      "modo": "ordena",
+      "generar": {
+        "mag": "masa",
+        "dif": 3
+      }
+    },
+    {
+      "motor": "inspeccion",
+      "modo": "inspecciona",
+      "diferencia": true,
+      "generar": {
+        "mag": "masa",
+        "dif": 4
+      }
+    },
+    {
+      "motor": "unidades",
+      "modo": "cambia",
+      "generar": {
+        "mag": "masa",
+        "dif": 5
+      }
+    },
+    {
+      "motor": "inspeccion",
+      "modo": "inspecciona",
+      "generar": {
+        "mag": "masa",
+        "dif": 5
+      }
+    }
+  ],
+  "personaje": "fosforito"
+}
+</script>
+<script type="module" src="../motores/arranque.js"></script>
+<noscript><p style="margin:24px">Este juego necesita JavaScript.</p></noscript>
+</body>
+</html>

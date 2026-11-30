@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las jarras del comedor · La cajonera</title>
+<meta name="description" content="Capacidades sumando y restando: servir una cantidad exacta con medidas de 1 l, ½ l, ¼ l y 200 ml en los menos viajes posibles, y conseguir una cantidad con dos garrafas sin rayas.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../motores/base.css">
+</head>
+<body>
+<!--
+  Este juego no tiene código propio: todo lo que cambia está en el bloque de abajo.
+  Para hacer otro con el mismo motor, copia esta carpeta, cambia el texto y los datos, y listo.
+  Instrucciones de cada motor: ../motores/
+-->
+<script type="application/json" id="config">
+{
+  "area": "matematicas",
+  "escena": "brigada",
+  "volver": "../la-brigada-antitrolas/",
+  "motor": "probeta",
+  "titulo": "Las jarras del comedor",
+  "subtitulo": "La cocinera del comedor pide cantidades exactas y en la cocina no hay ni una jarra con rayas. Solo medidas sueltas y dos garrafas.",
+  "portada": {
+    "arte": "brigada",
+    "rotulo": "COMEDOR",
+    "objetivo": "Sirve la cantidad exacta con los menos viajes posibles. Y luego, el reto de las dos garrafas.",
+    "frase": "Sin rayas también se mide. Con la cabeza."
+  },
+  "historia": [
+    {
+      "nota": "BRIGADA ANTITROLAS. SI ALGO NO CUADRA, SE MIDE.",
+      "firma": "La jefatura"
+    },
+    {
+      "quien": "fosforito",
+      "pose": "asombro",
+      "texto": "¡Un litro y tres cuartos de zumo! ¡Y no hay ni una jarra con rayas!"
+    },
+    {
+      "quien": "boli",
+      "pose": "seguro",
+      "texto": "Hay una medida de litro, una de medio y una de cuarto. Con eso se sirve cualquier cosa. Con cabeza."
+    }
+  ],
+  "saludo": "**½ l = 500 ml**. **¼ l = 250 ml**.",
+  "observa": "Con una garrafa de 5 l y otra de 3 l, ¿cómo consigues 4 l? ¿Y 1 l? ¿Qué cuenta estás haciendo cuando trasvasas?",
+  "niveles": [
+    {
+      "modo": "jarras",
+      "generar": {
+        "dif": 1
+      }
+    },
+    {
+      "modo": "jarras",
+      "generar": {
+        "dif": 2
+      }
+    },
+    {
+      "modo": "jarras",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "modo": "trasvasa",
+      "generar": {
+        "dif": 1
+      }
+    },
+    {
+      "modo": "jarras",
+      "generar": {
+        "dif": 4
+      }
+    },
+    {
+      "modo": "trasvasa",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "modo": "jarras",
+      "generar": {
+        "dif": 5
+      }
+    },
+    {
+      "modo": "trasvasa",
+      "generar": {
+        "dif": 5
+      }
+    }
+  ],
+  "personaje": "boli"
+}
+</script>
+<script type="module" src="../motores/arranque.js"></script>
+<noscript><p style="margin:24px">Este juego necesita JavaScript.</p></noscript>
+</body>
+</html>

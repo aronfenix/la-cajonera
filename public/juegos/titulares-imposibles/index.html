@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titulares imposibles · La cajonera</title>
+<meta name="description" content="Medidas con sentido: arreglar titulares con la unidad equivocada usando referencias (una uña, un dedo, un paso), pasar de una unidad a otra prediciendo antes si el número crece o mengua, encontrar la medida intrusa y ordenar medidas con unidades mezcladas.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../motores/base.css">
+</head>
+<body>
+<!--
+  Este juego no tiene código propio: todo lo que cambia está en el bloque de abajo.
+  Para hacer otro con el mismo motor, copia esta carpeta, cambia el texto y los datos, y listo.
+  Instrucciones de cada motor: ../motores/
+-->
+<script type="application/json" id="config">
+{
+  "area": "matematicas",
+  "escena": "brigada",
+  "volver": "../la-brigada-antitrolas/",
+  "motor": "unidades",
+  "titulo": "Titulares imposibles",
+  "subtitulo": "El Diario del Cajón tiene un becario nuevo. Escribe los números bien… y las unidades como le da la gana.",
+  "portada": {
+    "arte": "brigada",
+    "rotulo": "DIARIO",
+    "objetivo": "Arregla los titulares antes de que salga el periódico: la unidad tiene que tener sentido.",
+    "frase": "Una hormiga de 4 metros. Ya.",
+    "piezas": [
+      "mm",
+      "cm",
+      "km"
+    ]
+  },
+  "historia": [
+    {
+      "nota": "BRIGADA ANTITROLAS. SI ALGO NO CUADRA, SE MIDE.",
+      "firma": "La jefatura"
+    },
+    {
+      "quien": "fosforito",
+      "pose": "asombro",
+      "texto": "¡Titular de hoy: «Una hormiga mide 4 m»! ¡Hay que avisar a todo el mundo!"
+    },
+    {
+      "quien": "boli",
+      "pose": "seguro",
+      "texto": "O hay que avisar al becario. Un metro es un paso largo. Una hormiga es… el grosor de unas uñas."
+    },
+    {
+      "quien": "fosforito",
+      "pose": "pista",
+      "texto": "Vale. Antes de creernos un número, miramos si la unidad tiene sentido."
+    }
+  ],
+  "saludo": "Piensa en **una uña, un dedo, un paso** y **un paseo**.",
+  "observa": "Cuando pasas de metros a centímetros, ¿por qué el número se hace más grande si la medida es la misma?",
+  "niveles": [
+    {
+      "modo": "arregla",
+      "generar": {
+        "mag": "longitud"
+      }
+    },
+    {
+      "modo": "cambia",
+      "generar": {
+        "mag": "longitud",
+        "dif": 1
+      }
+    },
+    {
+      "modo": "arregla",
+      "generar": {
+        "mag": [
+          "longitud",
+          "masa",
+          "capacidad"
+        ]
+      }
+    },
+    {
+      "modo": "cambia",
+      "generar": {
+        "mag": "longitud",
+        "dif": 2
+      }
+    },
+    {
+      "modo": "intruso",
+      "generar": {
+        "mag": "longitud",
+        "dif": 2
+      }
+    },
+    {
+      "modo": "cambia",
+      "generar": {
+        "mag": "longitud",
+        "dif": 4
+      }
+    },
+    {
+      "modo": "ordena",
+      "generar": {
+        "mag": "longitud",
+        "dif": 2
+      }
+    },
+    {
+      "modo": "cambia",
+      "generar": {
+        "mag": "longitud",
+        "dif": 5
+      }
+    }
+  ],
+  "personaje": "fosforito"
+}
+</script>
+<script type="module" src="../motores/arranque.js"></script>
+<noscript><p style="margin:24px">Este juego necesita JavaScript.</p></noscript>
+</body>
+</html>

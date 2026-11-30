@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La trituradora de números · La cajonera</title>
+<meta name="description" content="Multiplicaciones y gráficos: la persistencia multiplicativa (multiplicar las cifras de un número hasta que quede una), construir gráficos de barras con escalas de 1, 2, 5 y 10 y leer gráficos de sectores.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../motores/base.css">
+</head>
+<body>
+<!--
+  Este juego no tiene código propio: todo lo que cambia está en el bloque de abajo.
+  Para hacer otro con el mismo motor, copia esta carpeta, cambia el texto y los datos, y listo.
+  Instrucciones de cada motor: ../motores/
+-->
+<script type="application/json" id="config">
+{
+  "area": "matematicas",
+  "escena": "brigada",
+  "volver": "../la-brigada-antitrolas/",
+  "motor": "datos",
+  "titulo": "La trituradora de números",
+  "subtitulo": "En el sótano de la brigada hay una máquina que se come números y escupe otros más pequeños. Y una pila de encuestas sin dibujar.",
+  "portada": {
+    "arte": "brigada",
+    "rotulo": "DATOS",
+    "objetivo": "Alimenta la trituradora multiplicando cifras y convierte las encuestas en gráficos que se entiendan de un vistazo.",
+    "frase": "Un número entra. Otro sale. Y así hasta que se cansa."
+  },
+  "historia": [
+    {
+      "nota": "BRIGADA ANTITROLAS. SI ALGO NO CUADRA, SE MIDE.",
+      "firma": "La jefatura"
+    },
+    {
+      "quien": "fosforito",
+      "pose": "celebra",
+      "texto": "¡Le meto el 39 y sale 27! ¡Le meto el 27 y sale 14! ¡Y luego 4! ¡Tres vueltas!"
+    },
+    {
+      "quien": "boli",
+      "pose": "seguro",
+      "texto": "Multiplica las cifras. Hasta que queda una sola. Y apunta cuántas vueltas aguanta cada número."
+    }
+  ],
+  "saludo": "La trituradora **multiplica** las cifras.",
+  "observa": "¿Por qué los números con un 0 se paran enseguida en la trituradora? ¿Y con un 5 y una cifra par?",
+  "niveles": [
+    {
+      "modo": "trituradora",
+      "generar": {
+        "dif": 1
+      }
+    },
+    {
+      "modo": "barras",
+      "generar": {
+        "dif": 1
+      }
+    },
+    {
+      "modo": "trituradora",
+      "generar": {
+        "dif": 2
+      }
+    },
+    {
+      "modo": "sectores",
+      "generar": {
+        "dif": 1
+      }
+    },
+    {
+      "modo": "barras",
+      "generar": {
+        "dif": 2
+      }
+    },
+    {
+      "modo": "trituradora",
+      "generar": {
+        "dif": 4
+      }
+    },
+    {
+      "modo": "barras",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "modo": "sectores",
+      "generar": {
+        "dif": 3
+      }
+    },
+    {
+      "modo": "barras",
+      "generar": {
+        "dif": 4
+      }
+    }
+  ],
+  "personaje": "fosforito"
+}
+</script>
+<script type="module" src="../motores/arranque.js"></script>
+<noscript><p style="margin:24px">Este juego necesita JavaScript.</p></noscript>
+</body>
+</html>
