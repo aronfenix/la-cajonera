@@ -1,7 +1,6 @@
 // Pegatinas del álbum: una por juego, un dibujo sencillo que recuerda a lo que se hace en él.
 import { el } from './nucleo.js';
 import { D as V } from './vida-dibujos.js';
-import { ICONO } from './expediente.js';
 const T = '#1b1e3a';
 // una pegatina por juego: un dibujo sencillo que recuerda a lo que se hace en él
 export const P = (cuerpo, fondo) => `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="${T}" stroke-width="3"/><circle cx="50" cy="50" r="39" fill="${fondo}"/>${cuerpo}</svg>`;
@@ -56,8 +55,6 @@ export const DIBUJOS = {
   'el-puesto-de-chapas': P(`<circle cx="50" cy="50" r="22" fill="#2f5bd3" stroke="${T}" stroke-width="4"/><circle cx="50" cy="50" r="14" fill="#fffdf6" stroke="${T}" stroke-width="2.5"/><path d="M43 50 l5 5 l9 -10" fill="none" stroke="#e8417a" stroke-width="4" stroke-linecap="round"/>`, '#ffc531'),
   'los-encargos': P(`<path d="M30 28 h32 l8 8 v38 h-40z" fill="#fffdf6" stroke="${T}" stroke-width="4" stroke-linejoin="round"/><path d="M37 44 h24 M37 52 h24 M37 60 h14" stroke="${T}" stroke-width="3" stroke-linecap="round"/>`, '#ff9fbf'),
   'el-gran-concurso': P(`<path d="M34 28 h32 v12 a16 16 0 0 1 -32 0z" fill="#ffc531" stroke="${T}" stroke-width="4"/><path d="M50 56 v10 M38 72 h24" stroke="${T}" stroke-width="5" stroke-linecap="round"/><path d="M50 32 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 l6 -1z" fill="#fffdf6" stroke="${T}" stroke-width="1.5"/>`, '#e8417a'),
-  // ---- La Brigada Antitrolas: placas con el objeto de cada caso
-  ...Object.fromEntries([['un-metro-de-bocadillo', 'pan', '#7fd6ff'], ['titulares-imposibles', 'hormiga', '#fffdf6'], ['la-bascula-del-mercado', 'sandia', '#ff8ac4'], ['medio-kilo-de-chuches', 'chuche', '#ffc531'], ['la-botella-de-litro-y-medio', 'botella', '#5ec3ff'], ['las-jarras-del-comedor', 'vaso', '#ff8a1f'], ['el-piso-de-90-metros', 'caja', '#ffc531'], ['vallas-y-baldosas', 'regla', '#9bd84a'], ['la-trituradora-de-numeros', 'calendario', '#9bd84a'], ['nueve-de-cada-diez', 'libro', '#cda8ff'], ['los-sobres-de-cromos', 'lata', '#cda8ff'], ['el-gran-informe', 'estuche', '#e8417a']].map(([k, ico, c]) => [k, P(`<g transform="translate(20 20)">${ICONO[ico]}</g>`, c)])),
 };
 // La Feria de Otoño: en vez de pegatina, un peluche de premio (cada animal lleva el objeto de su caseta y un accesorio propio)
 const RUTA = new URL('./feria/premios/', import.meta.url).href;
@@ -73,7 +70,11 @@ export const imgPremio = (slug, silueta = false) => `<img src="${RUTA}${slug}${s
 // La Gran Limpieza del Cajón: pegatinas ilustradas (con su silueta gris para los huecos del álbum)
 const LIM = new URL('./limpieza/', import.meta.url).href;
 export const LIMPIEZA = new Set(['aduana-del-estuche', 'la-goma-elastica', 'quien-es-quien', 'el-puzle-del-rincon', 'la-chincheta-que-gira', 'recortables', 'la-mudanza', 'gomas-y-chinchetas', 'pedidos-del-almacen', 'la-maquina-de-ceros', 'las-baldosas-del-recreo', 'la-merienda', 'el-examen-del-viernes']);
-export const imgPegatina = (slug, silueta = false) => `<img src="${LIM}premio-${slug}${silueta ? '-silueta' : ''}.webp" alt="" width="320" height="320" draggable="false" decoding="async">`;
+// La Brigada Antitrolas: placas ilustradas (van por el mismo camino que las pegatinas de la Limpieza)
+const BRI = new URL('./brigada/', import.meta.url).href;
+export const BRIGADA = new Set(['un-metro-de-bocadillo', 'titulares-imposibles', 'la-bascula-del-mercado', 'medio-kilo-de-chuches', 'la-botella-de-litro-y-medio', 'las-jarras-del-comedor', 'el-piso-de-90-metros', 'vallas-y-baldosas', 'la-trituradora-de-numeros', 'nueve-de-cada-diez', 'los-sobres-de-cromos', 'el-gran-informe']);
+BRIGADA.forEach((x) => LIMPIEZA.add(x));
+export const imgPegatina = (slug, silueta = false) => `<img src="${BRIGADA.has(slug) ? BRI + 'placa-' : LIM + 'premio-'}${slug}${silueta ? '-silueta' : ''}.webp" alt="" width="320" height="320" draggable="false" decoding="async">`;
 export const pegatina = (slug, cls = '') => PREMIOS[slug]
   ? el('span', { class: 'pegatina-album premio-feria ' + cls, html: imgPremio(slug) })
   : LIMPIEZA.has(slug) ? el('span', { class: 'pegatina-album pegatina-img ' + cls, html: imgPegatina(slug) })

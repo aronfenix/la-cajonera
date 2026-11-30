@@ -50,7 +50,7 @@ export function tampones(alElegir, { si = 'VERDAD', no = 'TROLA' } = {}) {
   let valor = null;
   const hazUno = (v, txt) => {
     const b = el('button', { type: 'button', class: 'bg-tampon ' + (v ? 'verdad' : 'trola'), 'aria-pressed': 'false' },
-      el('span', { class: 'bg-mango', 'aria-hidden': 'true' }), el('span', { class: 'bg-goma', text: txt }));
+      el('img', { class: 'bg-tampon-img', src: new URL(`./brigada/tampon-${v ? 'verdad' : 'trola'}.webp`, import.meta.url).href, alt: '', draggable: 'false', width: 110, height: 110 }), el('span', { class: 'bg-goma', text: txt }));
     b.onclick = () => {
       valor = v;
       nodo.querySelectorAll('.bg-tampon').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));

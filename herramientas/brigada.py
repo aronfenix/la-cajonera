@@ -301,17 +301,17 @@ MAPA = {
     {"quien": "fosforito", "pose": "celebra", "texto": "¡Bocadillos de un metro, botellas de litro y medio, pisos de noventa metros! ¡Todo subrayado!"},
     {"quien": "goma", "pose": "seguro", "texto": "Y todo por comprobar. Con regla, balanza, jarra… y la cabeza."}],
   "compartimentos": [
-    {"nombre": "Longitudes", "material": "expediente", "quien": "boli", "color": "#7fd6ff", "juegos": [
+    {"nombre": "Longitudes", "material": "expediente", "carpeta": "longitudes", "quien": "boli", "color": "#7fd6ff", "juegos": [
       {"slug": "un-metro-de-bocadillo", "titulo": "Un metro de bocadillo"}, {"slug": "titulares-imposibles", "titulo": "Titulares imposibles"}]},
-    {"nombre": "Masas", "material": "expediente", "quien": "goma", "color": "#ff8ac4", "juegos": [
+    {"nombre": "Masas", "material": "expediente", "carpeta": "masas", "quien": "goma", "color": "#ff8ac4", "juegos": [
       {"slug": "la-bascula-del-mercado", "titulo": "La báscula del mercado"}, {"slug": "medio-kilo-de-chuches", "titulo": "Medio kilo de chuches"}]},
-    {"nombre": "Capacidades", "material": "expediente", "quien": "goma", "color": "#5ec3ff", "juegos": [
+    {"nombre": "Capacidades", "material": "expediente", "carpeta": "capacidades", "quien": "goma", "color": "#5ec3ff", "juegos": [
       {"slug": "la-botella-de-litro-y-medio", "titulo": "La botella de litro y medio"}, {"slug": "las-jarras-del-comedor", "titulo": "Las jarras del comedor"}]},
-    {"nombre": "Superficies", "material": "expediente", "quien": "boli", "color": "#ffc531", "juegos": [
+    {"nombre": "Superficies", "material": "expediente", "carpeta": "superficies", "quien": "boli", "color": "#ffc531", "juegos": [
       {"slug": "el-piso-de-90-metros", "titulo": "El piso de 90 m²"}, {"slug": "vallas-y-baldosas", "titulo": "Vallas y baldosas"}]},
-    {"nombre": "Datos", "material": "expediente", "quien": "fosforito", "color": "#9bd84a", "juegos": [
+    {"nombre": "Datos", "material": "expediente", "carpeta": "datos", "quien": "fosforito", "color": "#9bd84a", "juegos": [
       {"slug": "la-trituradora-de-numeros", "titulo": "La trituradora de números"}, {"slug": "nueve-de-cada-diez", "titulo": "Nueve de cada diez"}]},
-    {"nombre": "Azar", "material": "expediente", "quien": "goma", "color": "#cda8ff", "juegos": [
+    {"nombre": "Azar", "material": "expediente", "carpeta": "azar", "quien": "goma", "color": "#cda8ff", "juegos": [
       {"slug": "los-sobres-de-cromos", "titulo": "Los sobres de cromos"}]}
   ],
   "final": {

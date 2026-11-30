@@ -89,20 +89,8 @@ const FONDOS = {
     <g class="bombillas-fer">
       ${[[30, 92], [130, 125], [240, 150], [350, 162], [460, 158], [570, 140], [680, 112], [790, 92], [900, 92], [1010, 110], [1120, 128], [1230, 134], [1340, 128], [1450, 116], [1560, 108]].map(([x, y], i) => `<g transform="translate(${x} ${y})"><circle r="46" fill="url(#halo-fer)" class="halo" style="animation-delay:${(i % 5) * 0.4}s"/><path d="M-6 -12 h12 v8 h-12z" fill="#8d97a8" stroke="#1b1e3a" stroke-width="3"/><circle cy="6" r="12" fill="${i % 3 ? '#ffe27a' : '#ff9fbf'}" stroke="#1b1e3a" stroke-width="3"/></g>`).join('')}</g>
     <g stroke="#1b1e3a" stroke-width="3" stroke-linejoin="round">${[[980, 230, '#5ec3ff'], [1040, 246, '#e8417a'], [1100, 254, '#ffc531'], [1160, 254, '#9bd84a'], [1220, 246, '#b79cff'], [1280, 232, '#ff9f45']].map(([x, y, c]) => `<path d="M${x - 26} ${y - 8} h52 l-26 50z" fill="${c}"/>`).join('')}<path d="M950 222 Q1130 270 1310 222" fill="none"/></g>`,
-  // la oficina de la Brigada Antitrolas: tablero de corcho con hilo rojo, carpetas, lupa y sellos (solo en los bordes)
-  brigada: `
-    <defs><filter id="sombra-bri" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="7" dy="12" stdDeviation="7" flood-color="#05081a" flood-opacity=".55"/></filter>
-      <pattern id="corcho-bri" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#c99658"/><circle cx="8" cy="9" r="2" fill="#b07f45"/><circle cx="27" cy="21" r="2.6" fill="#ddb07a"/><circle cx="16" cy="32" r="1.8" fill="#a8763d"/></pattern></defs>
-    <g filter="url(#sombra-bri)" stroke="#1b1e3a" stroke-width="4" stroke-linejoin="round">
-      <g transform="translate(1330 -30) rotate(4)"><rect width="330" height="380" fill="url(#corcho-bri)"/><rect width="330" height="380" fill="none" stroke="#7a4f22" stroke-width="16"/>
-        <rect x="40" y="70" width="90" height="70" fill="#fffdf6" transform="rotate(-6 85 105)"/><rect x="190" y="60" width="96" height="76" fill="#fff27a" transform="rotate(5 238 98)"/><rect x="80" y="220" width="110" height="80" fill="#ff8ac4" transform="rotate(3 135 260)"/>
-        <path d="M85 74 L238 64 L135 226 Z" fill="none" stroke="#d7263d" stroke-width="4"/>
-        <circle cx="85" cy="74" r="9" fill="#d7263d"/><circle cx="238" cy="64" r="9" fill="#2f5bd3"/><circle cx="135" cy="226" r="9" fill="#ffc531"/></g>
-      <g transform="translate(-60 760) rotate(-8)"><path d="M0 0 h120 l20 -24 h120 v220 h-260z" fill="#e3b866"/><path d="M0 18 h260 v200 h-260z" fill="#f6dfa9"/><rect x="30" y="60" width="140" height="34" fill="#fffdf6" stroke-width="3"/><text x="100" y="84" text-anchor="middle" font-family="Rotulo,sans-serif" font-weight="900" font-size="22" fill="#1b1e3a" stroke="none">EXPEDIENTE</text></g>
-      <g transform="translate(1440 830) rotate(-30)"><circle r="62" fill="#bfe6ff" fill-opacity=".55" stroke-width="10"/><path d="M58 22 l90 34" stroke-width="22" stroke-linecap="round"/><path d="M58 22 l90 34" stroke="#2f5bd3" stroke-width="12" stroke-linecap="round"/></g>
-      <g transform="translate(70 120) rotate(14)"><rect x="-26" y="-60" width="52" height="56" rx="24" fill="#9b6b43"/><rect x="-46" y="-6" width="92" height="30" rx="5" fill="#d7263d"/></g>
-    </g>
-    <g opacity=".35" fill="none" stroke="#d7263d" stroke-width="6"><rect x="1180" y="560" width="170" height="64" rx="8" transform="rotate(-12 1265 592)"/></g>`,
+  // la oficina de la Brigada Antitrolas: el fondo es una ilustración (brigada/fondo-oficina.webp, en brigada.css)
+  brigada: '',
   corcho: `
     <defs><pattern id="corcho" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#c99658"/><circle cx="8" cy="9" r="2" fill="#b07f45"/><circle cx="27" cy="21" r="2.6" fill="#ddb07a"/><circle cx="16" cy="32" r="1.8" fill="#a8763d"/><circle cx="35" cy="5" r="1.6" fill="#b07f45"/></pattern></defs>
     <rect x="1400" y="120" width="150" height="150" fill="#fff27a" transform="rotate(5 1475 195)"/><circle cx="1475" cy="132" r="12" fill="#c8201a" stroke="#000" stroke-width="3"/>

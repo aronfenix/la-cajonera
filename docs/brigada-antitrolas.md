@@ -42,9 +42,17 @@ Lo que ya estaba en la Feria de Otoño (ángulos, pares y nones, sumas y restas 
 - Flujos completos (sello, balanza, jarra, medidas, rectángulo, barras, torres, histograma, quiosco): llegan a la corrección.
 - Tablet vertical y horizontal. `npm run build` correcto. Los mapas y juegos anteriores siguen funcionando.
 
+## Arte (30-11-2026)
+
+Las 46 piezas del encargo (`docs/brigada-encargo-imagenes.md`) están en `public/juegos/motores/brigada/` en WebP (1,3 MB en total):
+- `fondo-oficina.webp`: fondo de la escena `brigada`. En el mapa se ve entero; dentro de los juegos, en penumbra (velo azul al 80 %) para que no compita con el reto.
+- `carpeta-<expediente>.webp`: cada compartimento del mapa es su carpeta (campo `carpeta` en el config del mapa; el mapa añade la clase `estilo-brigada`).
+- `escena-<slug>.webp`: portada de cada juego (en `portada.js`, conjunto `BRIGADA`); al pulsar Jugar cae el sello TROLA.
+- `placa-<slug>.webp` y `-silueta`: álbum de placas (en `pegatinas.js`, conjunto `BRIGADA`).
+- `tampon-verdad.webp` y `tampon-trola.webp`: los tampones de los retos.
+
 ## Pendiente o por decidir
 
-- **Arte de ChatGPT** (ver `docs/brigada-encargo-imagenes.md`): ahora todo está dibujado en SVG. Funciona, pero la Limpieza y la Feria tienen ilustraciones y esta aún no.
-- Las placas del álbum son provisionales (el icono del juego sobre un círculo).
+- `motores/brigada/placa-brigada.webp` (la insignia) está subida pero sin usar todavía.
 - El texto de las fichas del catálogo es descriptivo; falta tu párrafo de cómo lo usas en clase.
 - `matematicas-brigada` tiene `orden: -2` (sale antes que la Limpieza). Cámbialo si lo prefieres en otro sitio.

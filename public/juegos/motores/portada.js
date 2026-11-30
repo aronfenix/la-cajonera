@@ -181,6 +181,10 @@ const arteVida = (p) => `<div class="arte arte-vida" aria-hidden="true"><div cla
 const ESCENAS = new Set(['aduana-del-estuche', 'la-goma-elastica', 'quien-es-quien', 'el-puzle-del-rincon', 'la-chincheta-que-gira', 'recortables', 'la-mudanza', 'gomas-y-chinchetas', 'pedidos-del-almacen', 'la-maquina-de-ceros', 'las-baldosas-del-recreo', 'la-merienda', 'el-examen-del-viernes']);
 const casetaIlustrada = ([n, piezas], extra = '', base = FER, img = `caseta-${n}`) => `<div class="arte arte-caseta-img ${extra}" aria-hidden="true"><img class="caseta-img" src="${base}${img}.webp" alt="" draggable="false">
     <div class="abertura">${Array.from({ length: piezas }, (_, i) => `<img class="pieza pz${i + 1}" src="${base}pieza-${n}-${i + 1}.webp" alt="" draggable="false">`).join('')}</div></div>`;
+// La Brigada Antitrolas: la prueba del caso ilustrada y, al pulsar Jugar, el sello de TROLA que cae encima
+const BRI = new URL('./brigada/', import.meta.url).href;
+const BRIGADA = new Set(['un-metro-de-bocadillo', 'titulares-imposibles', 'la-bascula-del-mercado', 'medio-kilo-de-chuches', 'la-botella-de-litro-y-medio', 'las-jarras-del-comedor', 'el-piso-de-90-metros', 'vallas-y-baldosas', 'la-trituradora-de-numeros', 'nueve-de-cada-diez', 'los-sobres-de-cromos', 'el-gran-informe']);
+const escenaBrigada = (n) => `<div class="arte arte-caseta-img arte-escena-img arte-brigada-img" aria-hidden="true"><img class="caseta-img" src="${BRI}escena-${n}.webp" alt="" draggable="false"><span class="sello-portada">TROLA</span></div>`;
 // La Gran Limpieza: la escena ilustrada de cada juego sobre la mesa, con sus dos piezas sueltas
 const escenaIlustrada = (n) => casetaIlustrada([n, 2], 'arte-escena-img', LIM, `escena-${n}`);
 
@@ -211,7 +215,7 @@ export function portada(config, { dibuja, POSES, quien, progreso = 0, record = n
     const rotulo = config.portada?.rotulo ?? (tipo === 'cajon' ? AREA[config.area] || 'CAJÓN' : '');
     const slug = location.pathname.split('/').filter(Boolean).pop();
     const caseta = config.escena === 'feria' && CASETAS[slug];
-    const arte = h('div', 'portada-arte', config.portada?.folio ? arteTexto(config.portada) : config.portada?.dibujo ? arteVida(config.portada) : caseta ? casetaIlustrada(caseta) : ESCENAS.has(slug) ? escenaIlustrada(slug) : (ARTE[tipo] || ARTE.cajon)(rotulo));
+    const arte = h('div', 'portada-arte', config.portada?.folio ? arteTexto(config.portada) : config.portada?.dibujo ? arteVida(config.portada) : caseta ? casetaIlustrada(caseta) : ESCENAS.has(slug) ? escenaIlustrada(slug) : BRIGADA.has(slug) ? escenaBrigada(slug) : (ARTE[tipo] || ARTE.cajon)(rotulo));
     const fig = h('div', 'portada-figura figura ' + quien, dibuja(quien, 'saluda', { veces: 2, luego: 'reposo' }));
     const frase = h('div', 'portada-bocadillo bocadillo');
     frase.textContent = config.portada?.frase || fraseHola;
@@ -253,7 +257,8 @@ export function portada(config, { dibuja, POSES, quien, progreso = 0, record = n
       const tl = gsap.timeline({ onComplete: () => { capa.remove(); listo(); } });
       if (tipo === 'brigada') {
         // el sello de TROLA cae sobre el expediente
-        tl.fromTo(arte.querySelector('.sello-portada'), { opacity: 0, scale: 2.4, svgOrigin: '470 120' }, { opacity: 1, scale: 1, duration: 0.28, ease: 'power3.in', onComplete: () => sonar('selloMal') })
+        const sp = arte.querySelector('.sello-portada'); const svgS = sp instanceof SVGElement;
+        if (sp) tl.fromTo(sp, { opacity: 0, scale: 2.4, ...(svgS ? { svgOrigin: '470 120' } : {}) }, { opacity: 1, scale: 1, duration: 0.28, ease: 'power3.in', onComplete: () => sonar('selloMal') })
           .to(arte, { y: 8, duration: 0.08, yoyo: true, repeat: 1 }).to({}, { duration: 0.35 });
       } else if (tipo === 'estuche') {
         // la cremallera corre, las figuras saltan fuera y el estuche se acerca

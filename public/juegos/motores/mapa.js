@@ -34,7 +34,7 @@ export async function montaMapa(c) {
   const ordenados = comp.filter((k) => k.terminado).length;
 
   // ---------- el cajón
-  const cajon = el('div', { class: 'cajon-ilustrado' + (feria ? ' estilo-feria' : '') });
+  const cajon = el('div', { class: 'cajon-ilustrado' + (feria ? ' estilo-feria' : '') + (c.escena === 'brigada' ? ' estilo-brigada' : '') });
   const nodos = comp.map((k, i) => {
     const sello = k.terminado && el('span', { class: 'sello-ordenado', text: X.sello });
     const fig = el('div', { class: 'figura-comp ' + k.quien, html: dibuja(k.quien, POSES[k.terminado ? 'celebra' : 'quieto']) });
@@ -42,6 +42,7 @@ export async function montaMapa(c) {
       ? el('a', { class: 'tarjeta-juego' + (hecho(j.slug) ? ' hecho' : ''), href: `../${j.slug}/`, style: { '--r': ((n % 2 ? 1 : -1) * (1 + (n % 3))) + 'deg' } }, el('span', { text: j.titulo }), hecho(j.slug) && pegatina(j.slug, 'mini'))
       : el('span', { class: 'tarjeta-juego futuro', text: j.titulo }))));
     const caja = el('section', { class: `compartimento-cajon mat-${k.material ?? 'cajon'}` + (k.terminado ? ' ordenado' : ''), style: { '--c': k.color } },
+      k.carpeta && el('img', { class: 'carpeta-comp', src: new URL(`./brigada/carpeta-${k.carpeta}.webp`, import.meta.url).href, alt: '', draggable: 'false', 'aria-hidden': 'true' }),
       feria && el('div', { class: 'toldo-caseta', 'aria-hidden': 'true' }, el('div', { class: 'bombillas' }, Array.from({ length: 9 }, () => el('i')))),
       el('div', { class: 'cab-comp' }, fig, el('div', { class: 'etiqueta-comp' }, el('h2', { text: k.nombre }), el('p', { text: k.conSlug.length ? `${k.hechos} de ${k.conSlug.length}` : 'En obras' }))),
       lista, sello);
@@ -59,7 +60,7 @@ export async function montaMapa(c) {
   // ---------- cabecera: progreso y álbum
   const regla = el('div', { class: 'progreso', role: 'progressbar', 'aria-label': 'Progreso de la aventura', 'aria-valuemin': '0', 'aria-valuemax': String(comp.length), 'aria-valuenow': String(ordenados) }, el('span', { class: 'relleno', style: { width: Math.max(3, (ordenados / comp.length) * 100) + '%' } }, el('span', { class: 'punta-barra' })));
   const contador = el('b', { text: `${conseguidas.length} de ${todos.length}` });
-  const botonAlbum = el('button', { type: 'button', class: 'tecla boton-album', onclick: () => (feria ? estanteria() : album()) }, el('span', { class: 'icono-album' + (PREMIOS[X.icono] ? ' con-premio' : ''), html: PREMIOS[X.icono] ? imgPremio(X.icono) : DIBUJOS[X.icono] }), el('span', {}, X.album + ' ', contador));
+  const botonAlbum = el('button', { type: 'button', class: 'tecla boton-album', onclick: () => (feria ? estanteria() : album()) }, el('span', { class: 'icono-album' + (PREMIOS[X.icono] ? ' con-premio' : ''), html: PREMIOS[X.icono] ? imgPremio(X.icono) : LIMPIEZA.has(X.icono) && c.escena === 'brigada' ? imgPegatina(X.icono) : DIBUJOS[X.icono] }), el('span', {}, X.album + ' ', contador));
   document.body.prepend(
     el('header', { class: 'barra-juego' },
       el('a', { class: 'volver con-texto', href: c.volver || '../../', title: 'Volver a La cajonera' }, svg('0 0 24 24', '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>', { width: 22, height: 22 }), el('span', { text: 'La cajonera' })),
